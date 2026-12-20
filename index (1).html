@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal CEAMEDI</title>
+<style>
+:root{
+  --olivo:#565902;
+  --salvia:#818C5A;
+  --ocre:#D9A036;
+  --arena:#D9BF8F;
+  --crema:#F2DCC2;
+  --marfil:#FAF8F5;
+  --texto:#2b2b1f;
+  --suave:#6b6b58;
+  --verde:#2e9e55;
+  --amarillo:#f2c200;
+  --rojo:#d64545;
+  --radio:14px;
+  --sombra:0 2px 10px rgba(86,89,2,.08);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--marfil);color:var(--texto);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.5}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;color:var(--olivo);margin:0 0 .35em;line-height:1.25}
+h2{font-size:1.45rem}
+h3{font-size:1.15rem}
+h4{font-size:1rem}
+p{margin:0 0 .6em}
+button,input,select,textarea{font:inherit;color:inherit}
+img{max-width:100%}
+
+/* ---------- Encabezado ---------- */
+.hdr{background:var(--olivo);color:#fff;border-bottom:4px solid var(--ocre)}
+.hdr-in{max-width:1100px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:14px}
+.logos-left{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.logo-chip{background:#fff;border-radius:10px;padding:4px 6px;display:flex;align-items:center;justify-content:center;height:50px;min-width:50px}
+.logo-chip img{height:40px;width:auto;max-width:90px;object-fit:contain;display:block}
+.logo-chip.main{height:56px;padding:5px 8px}
+.logo-chip.main img{height:46px;max-width:110px}
+.hdr-title{flex:1 1 auto;min-width:0}
+.hdr-title h1{color:#fff;font-size:1.45rem;margin:0}
+.hdr-title p{margin:2px 0 0;font-size:.82rem;color:var(--crema);letter-spacing:.02em}
+
+/* ---------- Layout ---------- */
+main{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.card{background:#fff;border:1px solid var(--arena);border-radius:var(--radio);box-shadow:var(--sombra);padding:20px}
+.card.soft{background:var(--crema);border-color:var(--arena);box-shadow:none}
+.stack{display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--suave)}
+.small{font-size:.85rem}
+.eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--salvia);font-weight:700;margin-bottom:2px}
+hr.div{border:0;border-top:1px solid var(--arena);margin:16px 0}
+
+/* ---------- Botones ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:10px;padding:11px 18px;font-weight:600;cursor:pointer;text-decoration:none;transition:filter .15s,transform .05s;min-height:44px;line-height:1.2}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.65;cursor:wait}
+.btn-primary{background:var(--olivo);color:#fff}
+.btn-primary:hover:not([disabled]){filter:brightness(1.12)}
+.btn-secondary{background:var(--salvia);color:#fff}
+.btn-secondary:hover:not([disabled]){filter:brightness(1.08)}
+.btn-ghost{background:transparent;color:var(--olivo);border-color:var(--arena)}
+.btn-ghost:hover{background:var(--crema)}
+.btn-sm{padding:7px 12px;min-height:36px;font-size:.88rem}
+.btn-block{width:100%}
+.spinner{width:14px;height:14px;border:2px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+.btn-ghost .spinner{border-color:rgba(86,89,2,.3);border-top-color:var(--olivo)}
+@keyframes spin{to{transform:rotate(360deg)}}
+button.link{background:none;border:0;padding:0;color:var(--olivo);font-weight:600;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-color:var(--arena);text-underline-offset:3px}
+button.link:hover{text-decoration-color:var(--olivo)}
+
+/* ---------- Formularios ---------- */
+label{display:block;font-weight:600;font-size:.88rem;margin:0 0 5px;color:var(--olivo)}
+.field{margin-bottom:14px}
+input[type=text],input[type=email],input[type=password],select,textarea{width:100%;border:1px solid var(--arena);border-radius:10px;padding:11px 12px;background:#fff;min-height:44px}
+textarea{min-height:100px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid rgba(129,140,90,.45);outline-offset:1px;border-color:var(--salvia)}
+.hint{font-size:.8rem;color:var(--suave);margin-top:4px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.form-grid .full{grid-column:1/-1}
+
+/* ---------- Login ---------- */
+.login-wrap{max-width:460px;margin:18px auto 0}
+.login-wrap h2{text-align:center}
+.login-wrap .sub{text-align:center;color:var(--suave);margin-bottom:18px}
+.seg{display:flex;background:var(--crema);border:1px solid var(--arena);border-radius:12px;padding:4px;gap:4px;margin-bottom:18px}
+.seg button{flex:1;border:0;background:transparent;border-radius:9px;padding:10px 8px;font-weight:600;cursor:pointer;color:var(--olivo);min-height:42px}
+.seg button.on{background:var(--salvia);color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.privacy{font-size:.8rem;color:var(--suave);text-align:center;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--arena)}
+
+/* ---------- Avisos ---------- */
+.alert{display:flex;gap:10px;align-items:flex-start;background:#fdf0ee;border:1px solid #efb8b1;border-left:5px solid var(--rojo);color:#7a1f18;border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:.92rem}
+.alert .ico{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--rojo);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;margin-top:1px}
+#toastHost{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;width:min(480px,calc(100% - 24px));pointer-events:none}
+.toast{pointer-events:auto;display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--arena);border-left:5px solid var(--salvia);border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:12px 12px 12px 14px;font-size:.92rem;animation:pop .2s ease-out}
+.toast.error{border-left-color:var(--rojo);background:#fff8f7}
+.toast.success{border-left-color:var(--verde)}
+.toast span{flex:1}
+.toast button{background:none;border:0;font-size:1.2rem;line-height:1;cursor:pointer;color:var(--suave);padding:0 4px}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* ---------- Barra de navegación ---------- */
+.bar{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--arena);border-radius:var(--radio);padding:6px;box-shadow:var(--sombra);margin-bottom:18px;position:sticky;top:8px;z-index:20}
+.tabs{display:flex;gap:4px;flex:1 1 auto;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 1 auto;white-space:nowrap;border:0;background:transparent;color:var(--olivo);font-weight:600;padding:10px 14px;border-radius:10px;cursor:pointer;min-height:42px}
+.tab:hover{background:var(--crema)}
+.tab.on{background:var(--salvia);color:#fff}
+
+/* ---------- Insignias ---------- */
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+.badge-ocre{background:var(--ocre);color:#3a2a00}
+.badge-salvia{background:var(--salvia);color:#fff}
+.badge-arena{background:var(--crema);color:var(--olivo);border:1px solid var(--arena)}
+.badge-obs{background:#fbe3dc;color:#8a2b17;border:1px solid #efb8a8}
+.badge-ok{background:#e3efdc;color:#2f5a1c;border:1px solid #b9d4a8}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 11px 3px 8px;border-radius:999px;font-size:.8rem;font-weight:700;border:1px solid transparent;white-space:nowrap}
+.pill::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
+.pill-verde{background:#e5f6ea;color:#1f7a3e;border-color:#a9dcba}
+.pill-amarillo{background:#fff6cc;color:#8a6a00;border-color:#efd66a}
+.pill-rojo{background:#fde6e6;color:#b02a2a;border-color:#f1a9a9}
+.pill-nd{background:#eee;color:#666;border-color:#ccc}
+
+/* ---------- Bienvenida / semáforo ---------- */
+.welcome{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+.welcome-main{display:flex;align-items:center;gap:16px;min-width:0}
+.welcome-main h2{margin-bottom:6px;word-break:break-word}
+.mascota{width:84px;height:84px;object-fit:contain;flex:0 0 auto;border-radius:14px}
+.sem-big{display:flex;align-items:center;gap:14px;border-radius:14px;padding:14px 20px;border:2px solid;min-width:230px}
+.sem-big .dot{width:46px;height:46px;border-radius:50%;flex:0 0 auto;box-shadow:inset 0 -4px 8px rgba(0,0,0,.18),0 0 0 4px rgba(255,255,255,.7)}
+.sem-big small{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;opacity:.85}
+.sem-big strong{display:block;font-size:1.5rem;font-family:Georgia,serif;line-height:1.1}
+.sem-big em{display:block;font-style:normal;font-size:.8rem;margin-top:3px;opacity:.9;max-width:200px}
+.sem-verde{background:#e5f6ea;border-color:#a9dcba;color:#1f7a3e}.sem-verde .dot{background:var(--verde)}
+.sem-amarillo{background:#fff6cc;border-color:#efd66a;color:#7a5c00}.sem-amarillo .dot{background:var(--amarillo)}
+.sem-rojo{background:#fde6e6;border-color:#f1a9a9;color:#a02424}.sem-rojo .dot{background:var(--rojo)}
+.sem-nd{background:#f1f1f1;border-color:#ccc;color:#666}.sem-nd .dot{background:#bbb}
+
+/* ---------- Lista de observaciones ---------- */
+.obs-list{display:flex;flex-direction:column;gap:10px}
+.obs{border:1px solid var(--arena);border-left:4px solid var(--salvia);border-radius:10px;padding:12px 14px;background:#fff}
+.obs-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:4px}
+.obs-head strong{color:var(--olivo)}
+.obs p{margin:0;color:var(--texto)}
+.empty{text-align:center;color:var(--suave);padding:22px 10px;border:1px dashed var(--arena);border-radius:10px;background:#fff}
+
+/* ---------- Proyecto ---------- */
+.ficha{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 20px;margin:14px 0}
+.ficha dt{font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:var(--salvia);font-weight:700}
+.ficha dd{margin:2px 0 0;font-weight:500;word-break:break-word}
+.ficha .full{grid-column:1/-1}
+.bloque{background:var(--crema);border:1px solid var(--arena);border-radius:10px;padding:12px 14px}
+.timeline{list-style:none;margin:6px 0 0;padding:0;position:relative}
+.timeline li{position:relative;padding:0 0 18px 52px;min-height:46px}
+.timeline li::before{content:"";position:absolute;left:19px;top:38px;bottom:-4px;width:2px;background:var(--arena)}
+.timeline li:last-child::before{display:none}
+.timeline li:last-child{padding-bottom:0}
+.tl-mark{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.82rem;border:2px solid var(--arena);background:#fff;color:var(--suave)}
+.tl-body strong{display:block}
+.tl-body span{font-size:.82rem;color:var(--suave)}
+.timeline li.done .tl-mark{background:var(--salvia);border-color:var(--salvia);color:#fff}
+.timeline li.done::before{background:var(--salvia)}
+.timeline li.current .tl-mark{background:var(--ocre);border-color:var(--ocre);color:#3a2a00;box-shadow:0 0 0 5px rgba(217,160,54,.28)}
+.timeline li.current .tl-body strong{color:var(--olivo)}
+.timeline li.next .tl-body strong{color:var(--suave);font-weight:500}
+
+/* ---------- Guías ---------- */
+.toolbar{display:grid;grid-template-columns:1fr 200px;gap:10px;margin-bottom:14px}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.gcard{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--arena);border-radius:var(--radio);padding:16px;box-shadow:var(--sombra)}
+.gcard .tags{display:flex;gap:6px;flex-wrap:wrap}
+.gcard h4{margin:0}
+.gcard p{margin:0;color:var(--suave);font-size:.9rem;flex:1 1 auto}
+.gcard .meta{font-size:.78rem;color:var(--suave);border-top:1px solid var(--crema);padding-top:8px}
+
+/* ---------- Admin: contadores, chips, tablas ---------- */
+.counters{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.counter{background:#fff;border:1px solid var(--arena);border-radius:var(--radio);padding:14px 16px;box-shadow:var(--sombra)}
+.counter b{display:block;font-family:Georgia,serif;font-size:1.9rem;line-height:1.1;color:var(--olivo)}
+.counter span{font-size:.8rem;color:var(--suave)}
+.counter.warn{border-left:5px solid var(--amarillo)}
+.counter.danger{border-left:5px solid var(--rojo)}
+.counter.rev{border-left:5px solid var(--ocre)}
+.counter.tot{border-left:5px solid var(--salvia)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.chip{border:1px solid var(--arena);background:#fff;color:var(--olivo);border-radius:999px;padding:8px 14px;font-weight:600;font-size:.88rem;cursor:pointer;min-height:38px}
+.chip.on{background:var(--salvia);border-color:var(--salvia);color:#fff}
+.filters .search{flex:1 1 220px;min-width:180px}
+.sec-title{display:flex;align-items:baseline;justify-content:space-between;margin:18px 0 8px}
+.sec-title h3{margin:0}
+.twrap{background:#fff;border:1px solid var(--arena);border-radius:var(--radio);overflow:hidden;box-shadow:var(--sombra)}
+table{width:100%;border-collapse:collapse}
+th{background:var(--crema);color:var(--olivo);text-align:left;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;padding:10px 12px;border-bottom:1px solid var(--arena)}
+td{padding:10px 12px;border-bottom:1px solid var(--crema);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr.click{cursor:pointer}
+tbody tr.click:hover{background:#fbf6ee}
+.num{font-variant-numeric:tabular-nums;font-weight:700;color:var(--olivo)}
+
+/* ---------- Modal ---------- */
+.overlay{position:fixed;inset:0;background:rgba(40,42,10,.55);z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:20px 12px;overflow-y:auto}
+.modal{position:relative;background:var(--marfil);border-radius:16px;max-width:820px;width:100%;padding:22px;box-shadow:0 12px 50px rgba(0,0,0,.35);border-top:5px solid var(--ocre);margin:auto 0}
+.modal .x{position:absolute;top:10px;right:12px;width:38px;height:38px;border-radius:50%;border:1px solid var(--arena);background:#fff;font-size:1.4rem;line-height:1;cursor:pointer;color:var(--olivo)}
+.modal h3{padding-right:44px}
+.note{border:1px solid var(--arena);border-left:4px solid var(--ocre);border-radius:10px;background:#fff;padding:12px 14px;margin-bottom:10px}
+.note-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.note-act{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.note-act select{width:auto;min-width:170px;min-height:38px;padding:7px 10px}
+body.lock{overflow:hidden}
+
+/* ---------- Admin: formularios ---------- */
+.seg.wide button{padding:10px 12px}
+.form-card{max-width:760px;margin:0 auto}
+.registra{font-size:.85rem;color:var(--suave);margin:-4px 0 14px}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:760px){
+  .hdr-in{flex-wrap:wrap;gap:10px;padding:10px 12px}
+  .hdr-title{order:3;flex:1 1 100%}
+  .logo-main-wrap{margin-left:auto}
+  .welcome{grid-template-columns:1fr}
+  .sem-big{min-width:0}
+  .sem-big em{max-width:none}
+  .counters{grid-template-columns:repeat(2,1fr)}
+  .toolbar{grid-template-columns:1fr}
+  .ficha{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .tab{padding:10px 10px;font-size:.88rem}
+  .seg button{font-size:.88rem}
+  .seg.wide{flex-direction:column}
+  .card{padding:16px}
+  /* tablas -> tarjetas */
+  table.resp thead{display:none}
+  table.resp,table.resp tbody,table.resp tr,table.resp td{display:block;width:100%}
+  table.resp tr{border-bottom:1px solid var(--arena);padding:8px 4px}
+  table.resp tr:last-child{border-bottom:0}
+  table.resp td{border:0;padding:3px 10px;display:flex;gap:10px;justify-content:space-between;text-align:right}
+  table.resp td::before{content:attr(data-label);font-weight:700;color:var(--olivo);font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;text-align:left;flex:0 0 38%}
+  table.resp td.wide{display:block;text-align:left}
+  table.resp td.wide::before{display:block;margin-bottom:2px}
+}
+@media (max-width:420px){
+  .logo-chip{height:44px;min-width:44px}
+  .logo-chip img{height:34px;max-width:70px}
+  .logo-chip.main{height:48px}
+  .logo-chip.main img{height:38px;max-width:90px}
+  .hdr-title h1{font-size:1.25rem}
+  .mascota{width:64px;height:64px}
+}
+</style>
+</head>
+<body>
+
+<div id="toastHost" aria-live="polite" aria-atomic="false"></div>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <div class="logos-left">
+      <div class="logo-chip"><img id="logoUjat" alt="UJAT" onerror="this.style.display='none'"></div>
+      <div class="logo-chip"><img id="logoDacs" alt="DACS" onerror="this.style.display='none'"></div>
+    </div>
+    <div class="hdr-title">
+      <h1>Portal CEAMEDI</h1>
+      <p>Comunidad de Excelencia Académica · DACS-UJAT</p>
+    </div>
+    <div class="logo-main-wrap">
+      <div class="logo-chip main"><img id="logoCeamedi" alt="CEAMEDI" onerror="this.style.display='none'"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===================== INICIO DE SESIÓN ===================== -->
+  <section id="viewLogin">
+    <div class="login-wrap">
+      <div class="card">
+        <h2>Bienvenido(a)</h2>
+        <p class="sub">Ingresa para consultar tu seguimiento en CEAMEDI.</p>
+
+        <div class="seg" role="tablist" aria-label="Tipo de acceso">
+          <button type="button" role="tab" aria-selected="true" class="on" data-action="login-mode" data-mode="est">Acceso Estudiante</button>
+          <button type="button" role="tab" aria-selected="false" data-action="login-mode" data-mode="adm">Acceso Mesa Directiva</button>
+        </div>
+
+        <div id="loginAlert" class="alert" role="alert" hidden>
+          <div class="ico">!</div>
+          <div id="loginAlertMsg"></div>
+        </div>
+
+        <form id="formEst" autocomplete="off" novalidate>
+          <div class="field">
+            <label for="estCorreo">Correo</label>
+            <input type="email" id="estCorreo" inputmode="email" autocomplete="off" autocapitalize="none" placeholder="tucorreo@ejemplo.com">
+          </div>
+          <div class="field">
+            <label for="estPin">PIN de acceso</label>
+            <input type="password" id="estPin" autocomplete="off" placeholder="••••">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="btnLoginEst">Ingresar</button>
+        </form>
+
+        <form id="formAdm" autocomplete="off" novalidate hidden>
+          <div class="field">
+            <label for="admNombre">Tu nombre / coordinación</label>
+            <input type="text" id="admNombre" autocomplete="off" placeholder="Ej. Presidencia">
+            <div class="hint">Quedará registrado como responsable en los movimientos que captures.</div>
+          </div>
+          <div class="field">
+            <label for="admClave">Clave maestra</label>
+            <input type="password" id="admClave" autocomplete="off" placeholder="••••••••">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="btnLoginAdm">Ingresar a la Mesa</button>
+        </form>
+
+        <p class="privacy">Tus datos son confidenciales y de uso exclusivo de la Mesa Directiva de CEAMEDI. Si tienes problemas para entrar, solicita tu estado por mensaje privado a la Mesa.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== VISTA ESTUDIANTE ===================== -->
+  <section id="viewEst" hidden>
+    <nav class="bar" aria-label="Navegación estudiante">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab on" role="tab" aria-selected="true" data-action="tab" data-group="est" data-tab="1">Mi Estado</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-action="tab" data-group="est" data-tab="2">Mi Proyecto</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-action="tab" data-group="est" data-tab="3">Guías y Tutoriales</button>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" data-action="logout">Cerrar sesión</button>
+    </nav>
+    <div id="estP1" data-panel="est-1" class="stack"></div>
+    <div id="estP2" data-panel="est-2" class="stack" hidden></div>
+    <div id="estP3" data-panel="est-3" hidden></div>
+  </section>
+
+  <!-- ===================== VISTA MESA DIRECTIVA ===================== -->
+  <section id="viewAdm" hidden>
+    <nav class="bar" aria-label="Navegación Mesa Directiva">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab on" role="tab" aria-selected="true" data-action="tab" data-group="adm" data-tab="1">Tablero y Fichas</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-action="tab" data-group="adm" data-tab="2">Registrar</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-action="tab" data-group="adm" data-tab="3">Catálogo</button>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" data-action="logout">Cerrar sesión</button>
+    </nav>
+
+    <!-- Pestaña 1 -->
+    <div id="admP1" data-panel="adm-1">
+      <div class="counters" id="admCounters"></div>
+      <div class="filters">
+        <button type="button" class="chip on" data-action="filter" data-f="todos">Todos</button>
+        <button type="button" class="chip" data-action="filter" data-f="alerta">Solo Amarillo/Rojo</button>
+        <button type="button" class="chip" data-action="filter" data-f="revision">Proyectos En revisión</button>
+        <input type="text" id="admQ" class="search" placeholder="Buscar por nombre…" autocomplete="off" aria-label="Buscar por nombre">
+      </div>
+      <div id="admMiembrosBox"></div>
+      <div id="admProyectosBox"></div>
+    </div>
+
+    <!-- Pestaña 2 -->
+    <div id="admP2" data-panel="adm-2" hidden>
+      <div class="form-card">
+        <div class="seg wide" role="tablist" aria-label="Qué actualizar">
+          <button type="button" class="on" role="tab" aria-selected="true" data-action="subform" data-sf="mov">Ajuste de Semáforo</button>
+          <button type="button" role="tab" aria-selected="false" data-action="subform" data-sf="proy">Actualizar Proyecto</button>
+          <button type="button" role="tab" aria-selected="false" data-action="subform" data-sf="nota">Nueva Nota Confidencial</button>
+        </div>
+
+        <!-- a) Movimiento -->
+        <form id="formMov" class="card" novalidate>
+          <h3>Ajuste de Semáforo</h3>
+          <p class="registra">Registra: <strong class="adm-name"></strong></p>
+          <div class="field">
+            <label for="movMiembro">Miembro</label>
+            <select id="movMiembro"></select>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="movActividad">Actividad</label>
+              <input type="text" id="movActividad" autocomplete="off" placeholder="Ej. Entrega de avance H3">
+            </div>
+            <div class="field">
+              <label for="movAjuste">Ajuste de puntos</label>
+              <select id="movAjuste">
+                <option value="" disabled selected>Selecciona…</option>
+                <option value="1">+1</option>
+                <option value="0.5">+0.5</option>
+                <option value="0">0</option>
+                <option value="-0.5">-0.5</option>
+                <option value="-1">-1</option>
+                <option value="-1.5">-1.5</option>
+                <option value="-2">-2</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="movObs">Observación constructiva para el alumno</label>
+            <textarea id="movObs" placeholder="Redacta una observación clara y respetuosa; el alumno la verá."></textarea>
+            <div class="hint">El alumno verá la observación, pero nunca el puntaje.</div>
+          </div>
+          <button type="submit" class="btn btn-primary" id="btnMov">Registrar ajuste</button>
+        </form>
+
+        <!-- b) Proyecto -->
+        <form id="formProy" class="card" novalidate hidden>
+          <h3>Actualizar Proyecto</h3>
+          <p class="registra">Registra: <strong class="adm-name"></strong></p>
+          <div class="field">
+            <label for="proySel">Proyecto</label>
+            <select id="proySel"></select>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="proyHito">Nuevo hito</label>
+              <select id="proyHito"></select>
+            </div>
+            <div class="field">
+              <label for="proyEstado">Nuevo estado</label>
+              <select id="proyEstado">
+                <option value="Pendiente">Pendiente</option>
+                <option value="En revisión">En revisión</option>
+                <option value="Con observaciones">Con observaciones</option>
+                <option value="Aprobado">Aprobado</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="proyComentario">Comentario de revisión</label>
+            <textarea id="proyComentario" placeholder="Comentario que verá el equipo del proyecto."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" id="btnProy">Guardar proyecto</button>
+        </form>
+
+        <!-- c) Nota -->
+        <form id="formNota" class="card" novalidate hidden>
+          <h3>Nueva Nota Confidencial</h3>
+          <p class="registra">Registra: <strong class="adm-name"></strong></p>
+          <div class="field">
+            <label for="notaObjetivo">Miembro o proyecto</label>
+            <select id="notaObjetivo"></select>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="notaCategoria">Categoría</label>
+              <select id="notaCategoria">
+                <option value="Aviso de atraso">Aviso de atraso</option>
+                <option value="Situación personal">Situación personal</option>
+                <option value="Incidencia de revisión">Incidencia de revisión</option>
+                <option value="Mediación">Mediación</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="notaEstatus">Estatus</label>
+              <select id="notaEstatus">
+                <option value="Abierto">Abierto</option>
+                <option value="En seguimiento">En seguimiento</option>
+                <option value="Cerrado">Cerrado</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="notaTexto">Nota privada</label>
+            <textarea id="notaTexto" placeholder="Solo la Mesa Directiva puede ver esta nota."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" id="btnNota">Guardar nota</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Pestaña 3 -->
+    <div id="admP3" data-panel="adm-3" hidden>
+      <div id="admGuiasBox"></div>
+    </div>
+  </section>
+
+</main>
+
+<div id="modalHost"></div>
+
+<script>
+const API_URL = 'PEGA_AQUI_TU_URL_EXEC';
+
+/* =====================================================
+   CONFIGURACIÓN DE IMÁGENES (IDs de archivos en Drive)
+   Deja vacío el ID de la mascota hasta que lo tengas.
+   ===================================================== */
+var IMG = {
+  ujat:    '1jUPIrWYYxExYCYPa71GXx3eZxaUGxdJu',
+  dacs:    '1OjNaXx5FIxqS8zzRrABiMkp9IhBuQIgA',
+  ceamedi: '1QDke1qj7fwSoqLp-2wGL5MJegWsumgpr',
+  mascota: ''
+};
+var URL_BUZON = 'https://forms.gle/WhB57FHFk2sq9Pkv8';
+
+function thumb(id){ return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w400'; }
+
+/* ---------------- Estado global ---------------- */
+var S = { role:null, est:null, adm:null, clave:'', adminName:'', filtro:'todos', q:'', modal:null };
+
+/* ---------------- Utilidades ---------------- */
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function safeUrl(u){
+  u = String(u || '').trim();
+  return /^https?:\/\//i.test(u) ? u : '';
+}
+function sinAcentos(s){
+  return String(s == null ? '' : s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+}
+function semKey(v){
+  var t = sinAcentos(v);
+  if (t.indexOf('verde') === 0) return 'verde';
+  if (t.indexOf('amarillo') === 0) return 'amarillo';
+  if (t.indexOf('rojo') === 0) return 'rojo';
+  return 'nd';
+}
+function semLabel(k){ return {verde:'Verde', amarillo:'Amarillo', rojo:'Rojo', nd:'Sin dato'}[k]; }
+function semPill(v){ var k = semKey(v); return '<span class="pill pill-' + k + '">' + semLabel(k) + '</span>'; }
+function estadoKey(v){
+  var t = sinAcentos(v);
+  if (t.indexOf('revision') !== -1) return 'revision';
+  if (t.indexOf('observ') !== -1) return 'obs';
+  if (t.indexOf('aprob') !== -1) return 'ok';
+  return 'pend';
+}
+function estadoBadge(v){
+  var k = estadoKey(v);
+  var cls = {revision:'badge-ocre', obs:'badge-obs', ok:'badge-ok', pend:'badge-arena'}[k];
+  return '<span class="badge ' + cls + '">' + esc(v || 'Sin estado') + '</span>';
+}
+function tipoEstudioLabel(t){ return sinAcentos(t) === 'rs' ? 'RS' : 'Artículo Original'; }
+function hitoNum(h){ var m = String(h || '').match(/(\d+)/); return m ? parseInt(m[1], 10) : 0; }
+function trim(v){ return String(v == null ? '' : v).trim(); }
+function byFechaDesc(a, b){
+  var f = String(b.Fecha || '').localeCompare(String(a.Fecha || ''));
+  if (f) return f;
+  return String(b.ID_Movimiento || '').localeCompare(String(a.ID_Movimiento || ''), undefined, {numeric:true});
+}
+
+/* ---------------- Avisos ---------------- */
+function toast(msg, tipo){
+  var host = $('toastHost');
+  var d = document.createElement('div');
+  d.className = 'toast ' + (tipo || '');
+  d.setAttribute('role', tipo === 'error' ? 'alert' : 'status');
+  var sp = document.createElement('span');
+  sp.textContent = msg;
+  var x = document.createElement('button');
+  x.type = 'button';
+  x.setAttribute('aria-label', 'Cerrar aviso');
+  x.innerHTML = '&times;';
+  x.onclick = function(){ d.remove(); };
+  d.appendChild(sp); d.appendChild(x);
+  host.appendChild(d);
+  setTimeout(function(){ if (d.parentNode) d.remove(); }, tipo === 'error' ? 10000 : 4000);
+}
+function showLoginAlert(msg){
+  $('loginAlertMsg').textContent = msg;
+  $('loginAlert').hidden = false;
+}
+function hideLoginAlert(){ $('loginAlert').hidden = true; }
+
+/* ---------------- Botones con estado de carga ---------------- */
+function setBtn(btn, loading, texto){
+  if (!btn) return;
+  if (loading){
+    btn.dataset.label = btn.dataset.label || btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner" aria-hidden="true"></span> ' + esc(texto);
+  } else {
+    btn.disabled = false;
+    if (btn.dataset.label){ btn.innerHTML = btn.dataset.label; delete btn.dataset.label; }
+  }
+}
+
+/* ---------------- Llamada a la API (Code.gs) ---------------- */
+/* Se envía como text/plain para evitar el preflight CORS (Apps Script no soporta OPTIONS). */
+async function llamarAPI(action, datos){
+  var resp = await fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(Object.assign({ action: action }, datos || {}))
+  });
+  var texto = await resp.text();
+  try {
+    return JSON.parse(texto);
+  } catch (e) {
+    throw new Error('El servidor devolvió una respuesta no válida. Verifica la URL de la API y que la implementación permita acceso a "Cualquier persona".');
+  }
+}
+
+/* Envoltorio con estados de carga y manejo de res.ok / res.error */
+async function llamar(action, datos, btn, textoCarga, onOk, onErr){
+  if (btn && btn.disabled) return;
+  if (!API_URL || API_URL.indexOf('PEGA_AQUI') === 0){
+    onErr('Falta configurar API_URL en index.html.');
+    return;
+  }
+  setBtn(btn, true, textoCarga);
+  var res;
+  try {
+    res = await llamarAPI(action, datos);
+  } catch (err) {
+    setBtn(btn, false);
+    onErr('No se pudo conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.' +
+          (err && err.message ? ' (' + err.message + ')' : ''));
+    return;
+  }
+  setBtn(btn, false);
+  if (!res || res.ok !== true){
+    onErr((res && res.error) ? res.error : 'Respuesta inesperada del servidor.');
+    return;
+  }
+  onOk(res);
+}
+
+/* =====================================================
+   INICIO DE SESIÓN
+   ===================================================== */
+function setLoginMode(mode){
+  hideLoginAlert();
+  var est = mode === 'est';
+  $('formEst').hidden = !est;
+  $('formAdm').hidden = est;
+  document.querySelectorAll('[data-action="login-mode"]').forEach(function(b){
+    var on = b.dataset.mode === mode;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+}
+
+function showView(name){
+  $('viewLogin').hidden = name !== 'login';
+  $('viewEst').hidden = name !== 'est';
+  $('viewAdm').hidden = name !== 'adm';
+  window.scrollTo(0, 0);
+}
+
+function onLoginEst(e){
+  e.preventDefault();
+  hideLoginAlert();
+  var correo = trim($('estCorreo').value);
+  var pin = trim($('estPin').value);
+  if (!correo || !pin){ showLoginAlert('Ingresa tu correo y tu PIN.'); return; }
+  llamar('loginEstudiante', { correo: correo, pin: pin }, $('btnLoginEst'), 'Verificando...',
+    function(res){
+      S.role = 'est'; S.est = res;
+      $('estPin').value = '';
+      renderEstudiante();
+      showView('est');
+      activarTab('est', '1');
+    },
+    function(msg){ showLoginAlert(msg); $('estPin').value = ''; }
+  );
+}
+
+function onLoginAdm(e){
+  e.preventDefault();
+  hideLoginAlert();
+  var nombre = trim($('admNombre').value);
+  var clave = $('admClave').value;
+  if (!nombre || !clave){ showLoginAlert('Ingresa tu nombre/coordinación y la clave maestra.'); return; }
+  llamar('loginAdmin', { clave: clave, nombreQuienRegistra: nombre }, $('btnLoginAdm'), 'Verificando...',
+    function(res){
+      S.role = 'adm';
+      S.clave = clave;
+      S.adminName = nombre;
+      res.admin = nombre;
+      S.adm = res;
+      S.filtro = 'todos'; S.q = '';
+      $('admQ').value = '';
+      $('admClave').value = '';
+      renderAdmin();
+      showView('adm');
+      activarTab('adm', '1');
+    },
+    function(msg){ showLoginAlert(msg); $('admClave').value = ''; }
+  );
+}
+
+function cerrarSesion(){
+  S.role = null; S.est = null; S.adm = null; S.clave = ''; S.adminName = ''; S.modal = null;
+  closeModal();
+  ['estCorreo','estPin','admNombre','admClave'].forEach(function(id){ $(id).value = ''; });
+  $('estP1').innerHTML = ''; $('estP2').innerHTML = ''; $('estP3').innerHTML = '';
+  $('admMiembrosBox').innerHTML = ''; $('admProyectosBox').innerHTML = ''; $('admGuiasBox').innerHTML = '';
+  hideLoginAlert();
+  setLoginMode('est');
+  showView('login');
+}
+
+/* ---------------- Pestañas ---------------- */
+function activarTab(grupo, n){
+  var vista = grupo === 'est' ? $('viewEst') : $('viewAdm');
+  vista.querySelectorAll('[data-action="tab"]').forEach(function(b){
+    var on = b.dataset.tab === n;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  [1,2,3].forEach(function(i){
+    var p = $((grupo === 'est' ? 'estP' : 'admP') + i);
+    if (p) p.hidden = String(i) !== n;
+  });
+  window.scrollTo(0, 0);
+}
+
+/* =====================================================
+   GUÍAS Y TUTORIALES (compartido)
+   ===================================================== */
+function tipoRecursoLabel(t){
+  var x = sinAcentos(t);
+  if (x.indexOf('pdf') !== -1 || x.indexOf('guia') !== -1) return 'Guía PDF';
+  if (x.indexOf('youtube') !== -1 || x.indexOf('video') !== -1 || x.indexOf('tutorial') !== -1) return 'Tutorial YouTube';
+  return t || 'Recurso';
+}
+function hitoRecursoLabel(v){
+  var t = trim(v);
+  return /\d/.test(t) ? t.toUpperCase() : 'General';
+}
+function guiasShellHTML(p){
+  var opts = '<option value="todos">Todos los hitos</option>';
+  for (var i = 1; i <= 12; i++) opts += '<option value="H' + i + '">H' + i + '</option>';
+  opts += '<option value="General">General</option>';
+  return '' +
+    '<div class="toolbar">' +
+      '<input type="text" id="' + p + 'GQ" data-guias="' + p + '" placeholder="Buscar guía o tutorial…" autocomplete="off" aria-label="Buscar recursos">' +
+      '<select id="' + p + 'GH" data-guias="' + p + '" aria-label="Filtrar por hito">' + opts + '</select>' +
+    '</div>' +
+    '<div id="' + p + 'GList" class="cards-grid"></div>';
+}
+function renderGuiasList(p){
+  var lista = (p === 'est' ? (S.est && S.est.guias) : (S.adm && S.adm.guias)) || [];
+  var q = sinAcentos($(p + 'GQ').value);
+  var h = $(p + 'GH').value;
+  var out = lista.filter(function(g){
+    var hv = trim(g.Hito_Relacionado);
+    if (h === 'General'){
+      if (/\d/.test(hv)) return false;
+    } else if (h !== 'todos'){
+      if (!new RegExp('\\b' + h + '\\b', 'i').test(hv)) return false;
+    }
+    if (q){
+      var blob = sinAcentos([g.Titulo, g.Descripcion_Breve, g.Autor_Version, g.Tipo, g.Hito_Relacionado].join(' '));
+      if (blob.indexOf(q) === -1) return false;
+    }
+    return true;
+  });
+  var box = $(p + 'GList');
+  if (!out.length){
+    box.innerHTML = '<div class="empty" style="grid-column:1/-1">No se encontraron recursos con esos criterios.</div>';
+    return;
+  }
+  box.innerHTML = out.map(function(g){
+    var url = safeUrl(g.URL);
+    return '<article class="gcard">' +
+      '<div class="tags"><span class="badge badge-salvia">' + esc(tipoRecursoLabel(g.Tipo)) + '</span>' +
+      '<span class="badge badge-ocre">' + esc(hitoRecursoLabel(g.Hito_Relacionado)) + '</span></div>' +
+      '<h4>' + esc(g.Titulo) + '</h4>' +
+      '<p>' + esc(g.Descripcion_Breve) + '</p>' +
+      '<div class="meta">' +
+        (g.Autor_Version ? 'Autor/Versión: ' + esc(g.Autor_Version) : 'Autor/Versión: —') +
+        ' · Revisión: ' + esc(g.Fecha_Revision || '—') +
+      '</div>' +
+      (url ? '<a class="btn btn-secondary btn-sm" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">Abrir recurso</a>'
+           : '<span class="small muted">Enlace no disponible</span>') +
+    '</article>';
+  }).join('');
+}
+function montarGuias(contenedor, p){
+  contenedor.innerHTML = guiasShellHTML(p);
+  renderGuiasList(p);
+}
+
+/* =====================================================
+   VISTA ESTUDIANTE
+   ===================================================== */
+function renderEstudiante(){
+  renderEstP1();
+  renderEstP2();
+  montarGuias($('estP3'), 'est');
+}
+
+function renderEstP1(){
+  var a = S.est.alumno, k = semKey(a.Semaforo);
+  var msg = {
+    verde: 'Vas muy bien. Sigue con este ritmo.',
+    amarillo: 'Hay aspectos por atender. Revisa tus observaciones.',
+    rojo: 'Necesitas apoyo. Escribe a la Mesa o usa el buzón.',
+    nd: 'Aún no hay información de tu semáforo.'
+  }[k];
+  var mascota = IMG.mascota
+    ? '<img class="mascota" src="' + esc(thumb(IMG.mascota)) + '" alt="" onerror="this.style.display=\'none\'">' : '';
+
+  var obs = (S.est.bitacora || []).slice().sort(byFechaDesc);
+  var obsHTML = obs.length ? obs.map(function(b){
+    return '<div class="obs">' +
+      '<div class="obs-head"><span class="badge badge-arena">' + esc(b.Fecha || 's/f') + '</span><strong>' + esc(b.Actividad) + '</strong></div>' +
+      '<p>' + (trim(b.Observacion_Estudiante) ? esc(b.Observacion_Estudiante) : '<span class="muted">Sin observación.</span>') + '</p>' +
+    '</div>';
+  }).join('') : '<div class="empty">Aún no tienes observaciones registradas.</div>';
+
+  $('estP1').innerHTML =
+    '<div class="card welcome">' +
+      '<div class="welcome-main">' + mascota +
+        '<div>' +
+          '<p class="eyebrow">Mi estado</p>' +
+          '<h2>' + esc(a.Nombre_Completo) + '</h2>' +
+          '<p style="margin-bottom:6px"><span class="muted">Célula:</span> <span class="badge badge-ocre">' + esc(a.Rol_Celula || '—') + '</span></p>' +
+          '<p class="small muted" style="margin:0">Última actualización: ' + esc(a.Ultima_Actualizacion || '—') + '</p>' +
+        '</div>' +
+      '</div>' +
+      '<div class="sem-big sem-' + k + '" role="status">' +
+        '<span class="dot" aria-hidden="true"></span>' +
+        '<div><small>Tu semáforo</small><strong>' + semLabel(k) + '</strong><em>' + esc(msg) + '</em></div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="card">' +
+      '<h3>Observaciones de entrega</h3>' +
+      '<div class="obs-list" style="margin-top:10px">' + obsHTML + '</div>' +
+    '</div>' +
+    '<div class="card soft" style="text-align:center">' +
+      '<p style="margin-bottom:12px">¿Necesitas orientación, una prórroga o hablar con la Mesa? Tu mensaje es confidencial.</p>' +
+      '<a class="btn btn-primary" href="' + esc(URL_BUZON) + '" target="_blank" rel="noopener noreferrer">Solicitar apoyo / Buzón Confidencial</a>' +
+    '</div>';
+}
+
+function renderEstP2(){
+  var p = S.est.proyecto;
+  if (!p){
+    $('estP2').innerHTML = '<div class="card"><div class="empty">Aún no tienes un proyecto asignado. Consulta con la Mesa Directiva.</div></div>';
+    return;
+  }
+  var drive = safeUrl(p.Link_Carpeta_Drive);
+  var cur = hitoNum(p.Hito_Actual);
+  var hitos = S.est.hitos || [];
+
+  var tl = hitos.length ? hitos.map(function(h){
+    var n = hitoNum(h.Codigo);
+    var st = !cur ? 'next' : (n < cur ? 'done' : (n === cur ? 'current' : 'next'));
+    var etiqueta = st === 'done' ? 'Completado' : (st === 'current' ? 'Hito actual' : 'Pendiente');
+    var marca = st === 'done' ? '✓' : esc(h.Codigo);
+    return '<li class="' + st + '"><span class="tl-mark">' + marca + '</span>' +
+      '<div class="tl-body"><strong>' + esc(h.Codigo) + ' · ' + esc(h.Hito) + '</strong><span>' + etiqueta + '</span></div></li>';
+  }).join('') : '<li class="next"><div class="tl-body"><span>No se encontró el catálogo de hitos.</span></div></li>';
+
+  $('estP2').innerHTML =
+    '<div class="card">' +
+      '<p class="eyebrow">Mi proyecto</p>' +
+      '<h2>' + esc(p.Titulo_Proyecto) + '</h2>' +
+      '<div style="margin:6px 0 4px">' + estadoBadge(p.Estado_Entrega) + '</div>' +
+      '<dl class="ficha">' +
+        '<div><dt>Tipo de estudio</dt><dd>' + esc(tipoEstudioLabel(p.Tipo_Estudio)) + '</dd></div>' +
+        '<div><dt>Hito actual</dt><dd>' + esc(p.Hito_Actual || '—') + (p.Descripcion_Hito ? ' · ' + esc(p.Descripcion_Hito) : '') + '</dd></div>' +
+        '<div><dt>Mentor</dt><dd>' + esc(p.Mentor || '—') + '</dd></div>' +
+        '<div><dt>Co-mentor</dt><dd>' + esc(p.Comentor || '—') + '</dd></div>' +
+        '<div class="full"><dt>Comentario de revisión</dt><dd><div class="bloque">' +
+          (trim(p.Comentario_Revision) ? esc(p.Comentario_Revision) : '<span class="muted">Sin comentarios por ahora.</span>') +
+        '</div></dd></div>' +
+        '<div><dt>Última actualización</dt><dd>' + esc(p.Ultima_Actualizacion || '—') + '</dd></div>' +
+      '</dl>' +
+      (drive ? '<a class="btn btn-primary" href="' + esc(drive) + '" target="_blank" rel="noopener noreferrer">Abrir carpeta del proyecto en Drive</a>'
+             : '<p class="small muted" style="margin:0">La carpeta de Drive aún no está disponible.</p>') +
+    '</div>' +
+    '<div class="card">' +
+      '<h3>Ruta de hitos (' + esc(tipoEstudioLabel(p.Tipo_Estudio)) + ')</h3>' +
+      '<ol class="timeline" style="margin-top:14px">' + tl + '</ol>' +
+    '</div>';
+}
+
+/* =====================================================
+   VISTA MESA DIRECTIVA
+   ===================================================== */
+function renderAdmin(){
+  document.querySelectorAll('.adm-name').forEach(function(n){ n.textContent = S.adminName; });
+  renderAdmDash();
+  fillSelects(true);
+  montarGuias($('admGuiasBox'), 'adm');
+  setSubform('mov');
+}
+
+function setAdm(res){
+  res.admin = S.adminName;
+  S.adm = res;
+  renderAdmDash();
+  fillSelects(false);
+  renderGuiasList('adm');
+  if (S.modal) renderModal();
+}
+
+function proyectosMap(){
+  var m = {};
+  (S.adm.proyectos || []).forEach(function(p){ m[trim(p.ID_Proyecto)] = p; });
+  return m;
+}
+
+function renderAdmDash(){
+  var d = S.adm;
+  var amar = d.miembros.filter(function(m){ return semKey(m.Semaforo) === 'amarillo'; }).length;
+  var rojo = d.miembros.filter(function(m){ return semKey(m.Semaforo) === 'rojo'; }).length;
+  var rev = d.proyectos.filter(function(p){ return estadoKey(p.Estado_Entrega) === 'revision'; }).length;
+  $('admCounters').innerHTML =
+    '<div class="counter tot"><b>' + d.miembros.length + '</b><span>Total de miembros</span></div>' +
+    '<div class="counter warn"><b>' + amar + '</b><span>En Amarillo</span></div>' +
+    '<div class="counter danger"><b>' + rojo + '</b><span>En Rojo</span></div>' +
+    '<div class="counter rev"><b>' + rev + '</b><span>Proyectos En revisión</span></div>';
+
+  document.querySelectorAll('[data-action="filter"]').forEach(function(c){
+    c.classList.toggle('on', c.dataset.f === S.filtro);
+  });
+
+  var q = sinAcentos(S.q);
+  var pm = proyectosMap();
+
+  /* Miembros */
+  var mostrarMiembros = S.filtro !== 'revision';
+  if (mostrarMiembros){
+    var ms = d.miembros.filter(function(m){
+      if (S.filtro === 'alerta'){
+        var k = semKey(m.Semaforo);
+        if (k !== 'amarillo' && k !== 'rojo') return false;
+      }
+      if (q && sinAcentos(m.Nombre_Completo).indexOf(q) === -1) return false;
+      return true;
+    });
+    var filas = ms.map(function(m){
+      var p = pm[trim(m.ID_Proyecto)];
+      return '<tr class="click" data-action="open-member" data-id="' + esc(m.ID_Miembro) + '">' +
+        '<td data-label="Nombre"><button type="button" class="link" data-action="open-member" data-id="' + esc(m.ID_Miembro) + '">' + esc(m.Nombre_Completo) + '</button></td>' +
+        '<td data-label="Rol"><span class="badge badge-ocre">' + esc(m.Rol_Celula || '—') + '</span></td>' +
+        '<td data-label="Proyecto">' + esc(p ? p.Titulo_Proyecto : (m.ID_Proyecto || '—')) + '</td>' +
+        '<td data-label="Puntos" class="num">' + esc(m.Puntos_Internos) + '</td>' +
+        '<td data-label="Semáforo">' + semPill(m.Semaforo) + '</td>' +
+        '<td data-label="Actualizado">' + esc(m.Ultima_Actualizacion || '—') + '</td>' +
+      '</tr>';
+    }).join('');
+    $('admMiembrosBox').innerHTML =
+      '<div class="sec-title"><h3>Miembros</h3><span class="small muted">' + ms.length + ' resultado(s)</span></div>' +
+      (ms.length
+        ? '<div class="twrap"><table class="resp"><thead><tr><th>Nombre</th><th>Rol</th><th>Proyecto</th><th>Puntos</th><th>Semáforo</th><th>Actualizado</th></tr></thead><tbody>' + filas + '</tbody></table></div>'
+        : '<div class="empty">Sin miembros para este filtro.</div>');
+  } else {
+    $('admMiembrosBox').innerHTML = '';
+  }
+
+  /* Proyectos */
+  var mostrarProy = S.filtro !== 'alerta';
+  if (mostrarProy){
+    var ps = d.proyectos.filter(function(p){
+      if (S.filtro === 'revision' && estadoKey(p.Estado_Entrega) !== 'revision') return false;
+      if (q && sinAcentos(p.Titulo_Proyecto).indexOf(q) === -1 && sinAcentos(p.ID_Proyecto).indexOf(q) === -1) return false;
+      return true;
+    });
+    var filasP = ps.map(function(p){
+      return '<tr class="click" data-action="open-project" data-id="' + esc(p.ID_Proyecto) + '">' +
+        '<td data-label="ID">' + esc(p.ID_Proyecto) + '</td>' +
+        '<td data-label="Título" class="wide"><button type="button" class="link" data-action="open-project" data-id="' + esc(p.ID_Proyecto) + '">' + esc(p.Titulo_Proyecto) + '</button></td>' +
+        '<td data-label="Tipo">' + esc(tipoEstudioLabel(p.Tipo_Estudio)) + '</td>' +
+        '<td data-label="Mentor">' + esc(p.Mentor || '—') + '</td>' +
+        '<td data-label="Hito">' + esc(p.Hito_Actual || '—') + '</td>' +
+        '<td data-label="Estado">' + estadoBadge(p.Estado_Entrega) + '</td>' +
+        '<td data-label="Actualizado">' + esc(p.Ultima_Actualizacion || '—') + '</td>' +
+      '</tr>';
+    }).join('');
+    $('admProyectosBox').innerHTML =
+      '<div class="sec-title"><h3>Proyectos</h3><span class="small muted">' + ps.length + ' resultado(s)</span></div>' +
+      (ps.length
+        ? '<div class="twrap"><table class="resp"><thead><tr><th>ID</th><th>Título</th><th>Tipo</th><th>Mentor</th><th>Hito</th><th>Estado</th><th>Actualizado</th></tr></thead><tbody>' + filasP + '</tbody></table></div>'
+        : '<div class="empty">Sin proyectos para este filtro.</div>');
+  } else {
+    $('admProyectosBox').innerHTML = '';
+  }
+}
+
+/* ---------------- Modal de detalle ---------------- */
+function openModal(tipo, id){
+  S.modal = { tipo: tipo, id: id };
+  renderModal();
+  document.body.classList.add('lock');
+}
+function closeModal(){
+  S.modal = null;
+  $('modalHost').innerHTML = '';
+  document.body.classList.remove('lock');
+}
+
+function notaHTML(n){
+  var est = trim(n.Estatus_Seguimiento);
+  var ops = ['Abierto','En seguimiento','Cerrado'].map(function(o){
+    return '<option value="' + o + '"' + (sinAcentos(o) === sinAcentos(est) ? ' selected' : '') + '>' + o + '</option>';
+  }).join('');
+  return '<div class="note" data-note="' + esc(n.ID_Nota) + '">' +
+    '<div class="note-head">' +
+      '<strong>' + esc(n.ID_Nota) + '</strong>' +
+      '<span class="badge badge-arena">' + esc(n.Fecha || 's/f') + '</span>' +
+      '<span class="badge badge-ocre">' + esc(n.Categoria || 'Sin categoría') + '</span>' +
+      '<span class="small muted">Objetivo: ' + esc(n.ID_Objetivo) + '</span>' +
+    '</div>' +
+    '<p style="margin:0">' + esc(n.Nota_Confidencial) + '</p>' +
+    '<p class="small muted" style="margin:6px 0 0">Responsable: ' + esc(n.Responsable_Mesa || '—') + '</p>' +
+    '<div class="note-act">' +
+      '<select aria-label="Estatus de la nota ' + esc(n.ID_Nota) + '">' + ops + '</select>' +
+      '<button type="button" class="btn btn-secondary btn-sm" data-action="nota-estatus" data-id="' + esc(n.ID_Nota) + '">Actualizar estatus</button>' +
+    '</div>' +
+  '</div>';
+}
+
+function renderModal(){
+  var m = S.modal, d = S.adm, html = '';
+  if (!m){ return; }
+  var pm = proyectosMap();
+
+  if (m.tipo === 'miembro'){
+    var mi = d.miembros.filter(function(x){ return trim(x.ID_Miembro) === trim(m.id); })[0];
+    if (!mi){ closeModal(); return; }
+    var proy = pm[trim(mi.ID_Proyecto)];
+    var hist = d.bitacora.filter(function(b){ return trim(b.ID_Miembro) === trim(mi.ID_Miembro); }).sort(byFechaDesc);
+    var notas = d.notas.filter(function(n){
+      var o = trim(n.ID_Objetivo);
+      return o === trim(mi.ID_Miembro) || (trim(mi.ID_Proyecto) && o === trim(mi.ID_Proyecto));
+    }).sort(function(a, b){ return String(b.ID_Nota).localeCompare(String(a.ID_Nota), undefined, {numeric:true}); });
+
+    var filasH = hist.map(function(b){
+      return '<tr><td data-label="Fecha">' + esc(b.Fecha) + '</td><td data-label="Actividad">' + esc(b.Actividad) + '</td>' +
+        '<td data-label="Ajuste" class="num">' + esc(b.Ajuste_Puntos) + '</td>' +
+        '<td data-label="Observación" class="wide">' + esc(b.Observacion_Estudiante) + '</td>' +
+        '<td data-label="Responsable">' + esc(b.Responsable_Mesa) + '</td></tr>';
+    }).join('');
+
+    html =
+      '<p class="eyebrow">Ficha de miembro</p>' +
+      '<h3>' + esc(mi.Nombre_Completo) + '</h3>' +
+      '<div style="margin-bottom:10px">' + semPill(mi.Semaforo) + ' <span class="badge badge-ocre">' + esc(mi.Rol_Celula || '—') + '</span></div>' +
+      '<dl class="ficha">' +
+        '<div><dt>ID</dt><dd>' + esc(mi.ID_Miembro) + '</dd></div>' +
+        '<div><dt>Correo</dt><dd>' + esc(mi.Correo) + '</dd></div>' +
+        '<div><dt>Puntos internos</dt><dd class="num">' + esc(mi.Puntos_Internos) + '</dd></div>' +
+        '<div><dt>Última actualización</dt><dd>' + esc(mi.Ultima_Actualizacion || '—') + '</dd></div>' +
+        '<div class="full"><dt>Proyecto</dt><dd>' + (proy
+          ? '<button type="button" class="link" data-action="open-project" data-id="' + esc(proy.ID_Proyecto) + '">' + esc(proy.Titulo_Proyecto) + '</button>'
+          : esc(mi.ID_Proyecto || '—')) + '</dd></div>' +
+      '</dl>' +
+      '<hr class="div">' +
+      '<h4>Historial de semáforo</h4>' +
+      (hist.length ? '<div class="twrap"><table class="resp"><thead><tr><th>Fecha</th><th>Actividad</th><th>Ajuste</th><th>Observación</th><th>Responsable</th></tr></thead><tbody>' + filasH + '</tbody></table></div>'
+                   : '<div class="empty">Sin movimientos registrados.</div>') +
+      '<hr class="div">' +
+      '<h4>Notas privadas de la Mesa</h4>' +
+      (notas.length ? notas.map(notaHTML).join('') : '<div class="empty">Sin notas para este miembro.</div>');
+  } else {
+    var pr = pm[trim(m.id)];
+    if (!pr){ closeModal(); return; }
+    var integrantes = d.miembros.filter(function(x){ return trim(x.ID_Proyecto) === trim(pr.ID_Proyecto); });
+    var notasP = d.notas.filter(function(n){ return trim(n.ID_Objetivo) === trim(pr.ID_Proyecto); })
+      .sort(function(a, b){ return String(b.ID_Nota).localeCompare(String(a.ID_Nota), undefined, {numeric:true}); });
+    var drive = safeUrl(pr.Link_Carpeta_Drive);
+
+    html =
+      '<p class="eyebrow">Ficha de proyecto</p>' +
+      '<h3>' + esc(pr.Titulo_Proyecto) + '</h3>' +
+      '<div style="margin-bottom:10px">' + estadoBadge(pr.Estado_Entrega) + '</div>' +
+      '<dl class="ficha">' +
+        '<div><dt>ID</dt><dd>' + esc(pr.ID_Proyecto) + '</dd></div>' +
+        '<div><dt>Tipo</dt><dd>' + esc(tipoEstudioLabel(pr.Tipo_Estudio)) + '</dd></div>' +
+        '<div><dt>Mentor</dt><dd>' + esc(pr.Mentor || '—') + '</dd></div>' +
+        '<div><dt>Co-mentor</dt><dd>' + esc(pr.Comentor || '—') + '</dd></div>' +
+        '<div><dt>Hito actual</dt><dd>' + esc(pr.Hito_Actual || '—') + (pr.Descripcion_Hito ? ' · ' + esc(pr.Descripcion_Hito) : '') + '</dd></div>' +
+        '<div><dt>Última actualización</dt><dd>' + esc(pr.Ultima_Actualizacion || '—') + '</dd></div>' +
+        '<div class="full"><dt>Comentario de revisión</dt><dd><div class="bloque">' + (trim(pr.Comentario_Revision) ? esc(pr.Comentario_Revision) : '<span class="muted">Sin comentarios.</span>') + '</div></dd></div>' +
+        '<div class="full"><dt>Integrantes</dt><dd>' + (integrantes.length ? integrantes.map(function(x){
+            return '<button type="button" class="link" data-action="open-member" data-id="' + esc(x.ID_Miembro) + '">' + esc(x.Nombre_Completo) + '</button> ' + semPill(x.Semaforo);
+          }).join('<br>') : '<span class="muted">Sin integrantes asignados.</span>') + '</dd></div>' +
+        (drive ? '<div class="full"><dt>Carpeta</dt><dd><a href="' + esc(drive) + '" target="_blank" rel="noopener noreferrer" style="color:var(--olivo);font-weight:600">Abrir carpeta en Drive</a></dd></div>' : '') +
+      '</dl>' +
+      '<hr class="div">' +
+      '<h4>Notas privadas de la Mesa</h4>' +
+      (notasP.length ? notasP.map(notaHTML).join('') : '<div class="empty">Sin notas para este proyecto.</div>');
+  }
+
+  $('modalHost').innerHTML =
+    '<div class="overlay"><div class="modal" role="dialog" aria-modal="true">' +
+      '<button type="button" class="x" data-action="close-modal" aria-label="Cerrar">&times;</button>' +
+      html +
+    '</div></div>';
+}
+
+/* ---------------- Formularios de la Mesa ---------------- */
+function setSubform(sf){
+  $('formMov').hidden = sf !== 'mov';
+  $('formProy').hidden = sf !== 'proy';
+  $('formNota').hidden = sf !== 'nota';
+  document.querySelectorAll('[data-action="subform"]').forEach(function(b){
+    var on = b.dataset.sf === sf;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+}
+
+function fillSelects(reset){
+  var d = S.adm;
+  var prev = {
+    mov: $('movMiembro').value, proy: $('proySel').value, nota: $('notaObjetivo').value
+  };
+
+  $('movMiembro').innerHTML = '<option value="" disabled selected>Selecciona un miembro…</option>' +
+    d.miembros.map(function(m){ return '<option value="' + esc(m.ID_Miembro) + '">' + esc(m.Nombre_Completo) + ' (' + esc(m.ID_Miembro) + ')</option>'; }).join('');
+
+  $('proySel').innerHTML = '<option value="" disabled selected>Selecciona un proyecto…</option>' +
+    d.proyectos.map(function(p){ return '<option value="' + esc(p.ID_Proyecto) + '">' + esc(p.ID_Proyecto) + ' — ' + esc(p.Titulo_Proyecto) + '</option>'; }).join('');
+
+  var hopts = '<option value="" disabled selected>Selecciona…</option>';
+  for (var i = 1; i <= 12; i++) hopts += '<option value="H' + i + '">H' + i + '</option>';
+  var hprev = $('proyHito').value;
+  $('proyHito').innerHTML = hopts;
+
+  $('notaObjetivo').innerHTML = '<option value="" disabled selected>Selecciona…</option>' +
+    '<optgroup label="Miembros">' +
+      d.miembros.map(function(m){ return '<option value="' + esc(m.ID_Miembro) + '">' + esc(m.Nombre_Completo) + ' (' + esc(m.ID_Miembro) + ')</option>'; }).join('') +
+    '</optgroup><optgroup label="Proyectos">' +
+      d.proyectos.map(function(p){ return '<option value="' + esc(p.ID_Proyecto) + '">' + esc(p.ID_Proyecto) + ' — ' + esc(p.Titulo_Proyecto) + '</option>'; }).join('') +
+    '</optgroup>';
+
+  if (!reset){
+    restoreSel('movMiembro', prev.mov);
+    restoreSel('proySel', prev.proy);
+    restoreSel('notaObjetivo', prev.nota);
+    restoreSel('proyHito', hprev);
+  }
+}
+function restoreSel(id, val){
+  var el = $(id);
+  if (!val) return;
+  for (var i = 0; i < el.options.length; i++){
+    if (el.options[i].value === val){ el.value = val; return; }
+  }
+}
+
+function precargarProyecto(){
+  var id = $('proySel').value;
+  var p = proyectosMap()[id];
+  if (!p) return;
+  restoreSel('proyHito', trim(p.Hito_Actual).toUpperCase());
+  var est = trim(p.Estado_Entrega);
+  var sel = $('proyEstado');
+  for (var i = 0; i < sel.options.length; i++){
+    if (sinAcentos(sel.options[i].value) === sinAcentos(est)){ sel.selectedIndex = i; break; }
+  }
+  $('proyComentario').value = trim(p.Comentario_Revision);
+}
+
+function onSubmitMov(e){
+  e.preventDefault();
+  var id = $('movMiembro').value, act = trim($('movActividad').value),
+      aj = $('movAjuste').value, obs = trim($('movObs').value);
+  if (!id){ toast('Selecciona un miembro.', 'error'); return; }
+  if (!act){ toast('Escribe la actividad.', 'error'); return; }
+  if (aj === ''){ toast('Selecciona el ajuste de puntos.', 'error'); return; }
+  if (!obs){ toast('Escribe una observación para el alumno.', 'error'); return; }
+  llamar('registrarMovimientoSemaforo', {
+      clave: S.clave, idMiembro: id, actividad: act, ajustePuntos: aj,
+      observacion: obs, responsable: S.adminName
+    }, $('btnMov'), 'Guardando...',
+    function(res){
+      setAdm(res);
+      $('movActividad').value = ''; $('movObs').value = ''; $('movAjuste').selectedIndex = 0;
+      toast('Movimiento registrado correctamente.', 'success');
+    },
+    function(msg){ toast(msg, 'error'); }
+  );
+}
+
+function onSubmitProy(e){
+  e.preventDefault();
+  var id = $('proySel').value, hito = $('proyHito').value,
+      est = $('proyEstado').value, com = trim($('proyComentario').value);
+  if (!id){ toast('Selecciona un proyecto.', 'error'); return; }
+  if (!hito){ toast('Selecciona el hito.', 'error'); return; }
+  llamar('actualizarProyecto', {
+      clave: S.clave, idProyecto: id, hitoActual: hito,
+      estadoEntrega: est, comentarioRevision: com
+    }, $('btnProy'), 'Guardando...',
+    function(res){
+      setAdm(res);
+      toast('Proyecto actualizado correctamente.', 'success');
+    },
+    function(msg){ toast(msg, 'error'); }
+  );
+}
+
+function onSubmitNota(e){
+  e.preventDefault();
+  var obj = $('notaObjetivo').value, cat = $('notaCategoria').value,
+      txt = trim($('notaTexto').value), est = $('notaEstatus').value;
+  if (!obj){ toast('Selecciona un miembro o proyecto.', 'error'); return; }
+  if (!txt){ toast('Escribe la nota.', 'error'); return; }
+  llamar('agregarNotaPrivada', {
+      clave: S.clave, idObjetivo: obj, categoria: cat, notaConfidencial: txt,
+      estatus: est, responsable: S.adminName
+    }, $('btnNota'), 'Guardando...',
+    function(res){
+      setAdm(res);
+      $('notaTexto').value = ''; $('notaEstatus').selectedIndex = 0;
+      toast('Nota guardada correctamente.', 'success');
+    },
+    function(msg){ toast(msg, 'error'); }
+  );
+}
+
+function onNotaEstatus(btn){
+  var cont = btn.closest('.note');
+  var nuevo = cont.querySelector('select').value;
+  llamar('actualizarEstatusNota', { clave: S.clave, idNota: btn.dataset.id, nuevoEstatus: nuevo }, btn, 'Guardando...',
+    function(res){
+      setAdm(res);
+      toast('Estatus actualizado.', 'success');
+    },
+    function(msg){ toast(msg, 'error'); }
+  );
+}
+
+/* =====================================================
+   EVENTOS
+   ===================================================== */
+document.addEventListener('click', function(e){
+  if (e.target.classList && e.target.classList.contains('overlay')){ closeModal(); return; }
+  var el = e.target.closest('[data-action]');
+  if (!el) return;
+  switch (el.dataset.action){
+    case 'login-mode':   setLoginMode(el.dataset.mode); break;
+    case 'tab':          activarTab(el.dataset.group, el.dataset.tab); break;
+    case 'logout':       cerrarSesion(); break;
+    case 'filter':       S.filtro = el.dataset.f; renderAdmDash(); break;
+    case 'subform':      setSubform(el.dataset.sf); break;
+    case 'open-member':  openModal('miembro', el.dataset.id); break;
+    case 'open-project': openModal('proyecto', el.dataset.id); break;
+    case 'close-modal':  closeModal(); break;
+    case 'nota-estatus': onNotaEstatus(el); break;
+  }
+});
+
+document.addEventListener('input', function(e){
+  var t = e.target;
+  if (t.id === 'admQ'){ S.q = t.value; renderAdmDash(); return; }
+  if (t.dataset && t.dataset.guias){ renderGuiasList(t.dataset.guias); }
+});
+document.addEventListener('change', function(e){
+  var t = e.target;
+  if (t.dataset && t.dataset.guias){ renderGuiasList(t.dataset.guias); }
+  if (t.id === 'proySel'){ precargarProyecto(); }
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape' && S.modal) closeModal();
+});
+
+document.addEventListener('DOMContentLoaded', function(){
+  $('logoUjat').src = thumb(IMG.ujat);
+  $('logoDacs').src = thumb(IMG.dacs);
+  $('logoCeamedi').src = thumb(IMG.ceamedi);
+  $('formEst').addEventListener('submit', onLoginEst);
+  $('formAdm').addEventListener('submit', onLoginAdm);
+  $('formMov').addEventListener('submit', onSubmitMov);
+  $('formProy').addEventListener('submit', onSubmitProy);
+  $('formNota').addEventListener('submit', onSubmitNota);
+});
+</script>
+</body>
+</html>
